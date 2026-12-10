@@ -1,7 +1,7 @@
 name: Deploy to prod
 on:
   push:
-    branches: [ production ]
+    branches: [ prod ]
 
 jobs:
   redeploy_everything:
