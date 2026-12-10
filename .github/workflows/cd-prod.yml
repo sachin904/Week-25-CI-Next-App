@@ -12,8 +12,8 @@ jobs:
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/ssh_key
           chmod 700 ~/ssh_key
           mkdir -p ~/.ssh
-          ssh-keyscan -H ${{ secrets.PROD_HOST }} >> ~/.ssh/known_hosts
-          ssh -i ~/ssh_key ubuntu@${{ secrets.PROD_HOST }} "
+          ssh-keyscan -H 3.25.99.217 >> ~/.ssh/known_hosts
+          ssh -i ~/ssh_key ubuntu@3.25.99.217 "
             set -e
             source ~/.nvm/nvm.sh
             cd ~/Week-25-CI-Next-App
