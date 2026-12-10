@@ -17,7 +17,7 @@ jobs:
             set -e
             source ~/.nvm/nvm.sh
             cd ~/Week-25-CI-Next-App
-            git pull origin production
+            git pull origin prod
             pnpm install --frozen-lockfile
             pnpm run build
             sudo cp nginx-conf/nginx-prod.conf /etc/nginx/nginx.conf
