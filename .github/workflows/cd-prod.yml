@@ -1,0 +1,29 @@
+name: Deploy to prod
+on:
+  push:
+    branches: [ prod ]
+
+jobs:
+  redeploy_everything:
+    runs-on: ubuntu-latest
+    name: Deploying everything to the prod server
+    steps:
+      - run: |
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/ssh_key
+          chmod 700 ~/ssh_key
+          mkdir -p ~/.ssh
+          ssh-keyscan -H ${{ secrets.PROD_HOST }} >> ~/.ssh/known_hosts
+          ssh -i ~/ssh_key ubuntu@${{ secrets.PROD_HOST }} "
+            set -e
+            source ~/.nvm/nvm.sh
+            cd ~/Week-25-CI-Next-App
+            git pull origin production
+            pnpm install --frozen-lockfile
+            pnpm run build
+            sudo cp nginx-conf/nginx-prod.conf /etc/nginx/nginx.conf
+            sudo nginx -t
+            sudo systemctl reload nginx
+            pm2 restart fe-server
+            pm2 restart http-server
+            pm2 restart ws-server
+          "
