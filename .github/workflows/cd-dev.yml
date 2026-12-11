@@ -10,10 +10,10 @@ jobs:
     steps:
       - run: |
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/ssh_key
-          chmod 600 ~/ssh_key
+          chmod 700 ~/ssh_key
           mkdir -p ~/.ssh
-          ssh-keyscan -H 3.25.105.130 >> ~/.ssh/known_hosts
-          ssh -i ~/ssh_key ubuntu@3.25.105.130 "
+          ssh-keyscan -H 13.236.90.179 >> ~/.ssh/known_hosts
+          ssh -i ~/ssh_key ubuntu@13.236.90.179 "
             set -e
             source ~/.nvm/nvm.sh
             cd ~/Week-25-CI-Next-App
